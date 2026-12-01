@@ -1,0 +1,29 @@
+# Configuración de la API.
+# Las credenciales de la base de datos NO van escritas aquí: se leen de variables de entorno.
+#  - En Render: se configuran en el panel (Environment).
+#  - En tu PC: en un archivo .env (ver .env.ejemplo). Ese archivo NO se sube a GitHub.
+spring:
+    application:
+        name: api-carabineros
+    config:
+        # Lee el archivo .env de la carpeta del proyecto si existe (solo para trabajar en local)
+        import: optional:file:.env[.properties]
+    datasource:
+        url: ${DB_URL}
+        username: ${DB_USER}
+        password: ${DB_PASSWORD}
+        hikari:
+            maximum-pool-size: 5
+            minimum-idle: 0
+            idle-timeout: 30000
+    jpa:
+        hibernate:
+            ddl-auto: update
+    servlet:
+        multipart:
+            max-file-size: 10MB
+            max-request-size: 11MB
+
+server:
+    # Render indica el puerto con la variable PORT; en tu PC se usa 8080
+    port: ${PORT:8080}
