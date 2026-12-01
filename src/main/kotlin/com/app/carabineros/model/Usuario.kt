@@ -25,7 +25,7 @@ class Usuario(
 
     // "Docente" o "Instructor". Es solo una etiqueta: ambos tienen los mismos permisos.
     // (Instructor = carabinero; Docente = carabinero o civil)
-    @Column(nullable = false, columnDefinition = "varchar(20) default 'Docente'")
+    @Column(nullable = false, length = 20)
     var rol: String = "Docente",
 
     var fechaRegistro: Long = System.currentTimeMillis()

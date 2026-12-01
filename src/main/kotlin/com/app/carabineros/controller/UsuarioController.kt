@@ -16,6 +16,17 @@ import org.springframework.web.bind.annotation.RestController
 fun normalizarRol(rol: String?): String =
     if (rol.equals("Instructor", ignoreCase = true)) "Instructor" else "Docente"
 
+// Vista pública de un usuario: NO incluye la contraseña (hash)
+data class UsuarioPublico(
+    val id: Long,
+    val nombreUsuario: String,
+    val correo: String,
+    val rol: String,
+    val fechaRegistro: Long
+)
+
+fun Usuario.aPublico() = UsuarioPublico(id, nombreUsuario, correo, rol, fechaRegistro)
+
 // Datos que envía la app para iniciar sesión
 data class LoginRequest(
     val correo: String = "",
@@ -39,6 +50,11 @@ class UsuarioController(private val repository: UsuarioRepository) {
         val guardado = repository.save(usuario)
         return ResponseEntity.status(HttpStatus.CREATED).body(guardado)
     }
+
+    // Listar usuarios (docentes e instructores) sin exponer contraseñas
+    @GetMapping
+    fun listar(): List<UsuarioPublico> =
+        repository.findAll().sortedBy { it.nombreUsuario.lowercase() }.map { it.aPublico() }
 
     // Iniciar sesión: devuelve 401 si el correo o la contraseña no coinciden
     @PostMapping("/login")
@@ -76,7 +92,7 @@ class UsuarioController(private val repository: UsuarioRepository) {
         if (datos.rol.isNotBlank()) {
             existente.rol = normalizarRol(datos.rol)
         }
-        if (datos.contrasenaHash.isNotBlank()) {
+                if (datos.contrasenaHash.isNotBlank()) {
             existente.contrasenaHash = datos.contrasenaHash
         }
         return ResponseEntity.ok(repository.save(existente))
