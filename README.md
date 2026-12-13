@@ -3,6 +3,9 @@
 Microservicio REST de la **Aplicación Carabineros** (app Android). Guarda usuarios, alumnos, grupos y documentos
 en PostgreSQL (**Neon**) y está desplegado en **Render**.
 
+- **Integrantes:** Roberto Castro · Claudio Osorio (DSY1105, Evaluación Final Transversal)
+- **App Android que consume esta API:** https://github.com/robertcast-hub/AplicacionCarabineros
+- **Planificación (Trello):** https://trello.com/b/N2oeqrks/aplicacioncarabineros
 - **Tecnologías:** Kotlin · Spring Boot 4 · Spring Data JPA · PostgreSQL (Neon) · Docker · Render
 - **URL en producción:** `https://api-carabineros.onrender.com` *(ajustar si Render asigna otra)*
 
@@ -72,3 +75,9 @@ Flujo de una petición: **App (Retrofit) → Controller → Repository → Neon 
 
 La contraseña de la base de datos **no está en el código**: `application.yaml` lee `DB_URL`, `DB_USER` y
 `DB_PASSWORD` desde variables de entorno (en Render) o desde `.env` (en local).
+
+## Cómo la usa la app (flujo de integración)
+
+App (`ApiService` + Retrofit) → `ApiClient` con `BuildConfig.API_URL` → **Controller** → **Repository** → **Neon**.
+Ejemplo: en la app, *Evaluar* → `POST /api/evaluaciones` → `EvaluacionController` valida los niveles, calcula la nota
+con `Calificaciones.nota()` y guarda la evaluación y sus detalles en una transacción (`@Transactional`).
