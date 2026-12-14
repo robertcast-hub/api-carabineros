@@ -4,7 +4,7 @@ Microservicio REST de la **Aplicación Carabineros** (app Android). Guarda usuar
 en PostgreSQL (**Neon**) y está desplegado en **Render**.
 
 - **Integrantes:** Roberto Castro · Claudio Osorio (DSY1105, Evaluación Final Transversal)
-- **App Android que consume esta API:** https://github.com/robertcast-hub/AplicacionCarabineros
+- **App Android que consume esta API:** https://github.com/ClauOs-Duoc/AplicacionCarabineros
 - **Planificación (Trello):** https://trello.com/b/N2oeqrks/aplicacioncarabineros
 - **Tecnologías:** Kotlin · Spring Boot 4 · Spring Data JPA · PostgreSQL (Neon) · Docker · Render
 - **URL en producción:** `https://api-carabineros.onrender.com` *(ajustar si Render asigna otra)*
